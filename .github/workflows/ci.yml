@@ -2,13 +2,12 @@ name: CI
 
 on:
   workflow_dispatch:
-  # Server tests only when something the server is built from changes; a client-only change skips them.
+  # Pushes run server tests only when the server changes; every PR runs them, as they are a required check.
   push:
     branches: [ main ]
     paths: ["server/**", "deploy/**", ".github/workflows/ci.yml"]
   pull_request:
     branches: [ main ]
-    paths: ["server/**", "deploy/**", ".github/workflows/ci.yml"]
 
 jobs:
   server:
