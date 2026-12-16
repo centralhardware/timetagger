@@ -7,7 +7,7 @@ plugins {
 group = "timetagger"
 version = "27.0.0"
 
-repositories { mavenCentral() }
+repositories { maven("https://maven.centralhardware.me/public") }
 
 val ktorVersion = "3.6.0"
 
