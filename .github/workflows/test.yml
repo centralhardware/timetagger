@@ -5,10 +5,10 @@ on:
   # Server tests only when something the server is built from changes; a client-only change skips them.
   push:
     branches: [ main ]
-    paths: ["server/**", "deploy/**", ".github/workflows/ci.yml"]
+    paths: ["server/**", "deploy/**", ".github/workflows/test.yml"]
   pull_request:
     branches: [ main ]
-    paths: ["server/**", "deploy/**", ".github/workflows/ci.yml"]
+    paths: ["server/**", "deploy/**", ".github/workflows/test.yml"]
 
 jobs:
   server:

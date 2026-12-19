@@ -10,7 +10,7 @@ on:
       - "v*"
   # Builds without pushing, so a change to the image is checked before it lands.
   pull_request:
-    paths: ["deploy/**", "server/**", ".github/workflows/dockerimage.yml"]
+    paths: ["deploy/**", "server/**", ".github/workflows/build.yml"]
 
 permissions:
   contents: read
