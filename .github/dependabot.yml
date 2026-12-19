@@ -3,21 +3,21 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/server"
     schedule:
-      interval: "weekly"
+      interval: "daily"
     groups:
       gradle:
         patterns: ["*"]
   - package-ecosystem: "swift"
     directory: "/macos/TimeTaggerBar"
     schedule:
-      interval: "weekly"
+      interval: "daily"
     groups:
       swift:
         patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "daily"
     groups:
       github-actions:
         patterns: ["*"]
