@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: brew install create-dmg
       - name: Version from tag
         if: startsWith(github.ref, 'refs/tags/macos-v')
@@ -27,7 +27,7 @@ jobs:
         env:
           MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
           MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: TimeTaggerBar
           path: macos/TimeTaggerBar/build/TimeTaggerBar.dmg
