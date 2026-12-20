@@ -116,4 +116,4 @@ it overwrites.
 
 ## License
 
-PolyForm Noncommercial 1.0.0, see [LICENSE](LICENSE). Originally forked from [TimeTagger](https://github.com/almarklein/timetagger) by Almar Klein; none of the original code remains.
+AGPL-3.0, see [LICENSE](LICENSE). Originally forked from [TimeTagger](https://github.com/almarklein/timetagger) by Almar Klein; none of the original code remains.
