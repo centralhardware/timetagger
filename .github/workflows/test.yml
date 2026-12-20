@@ -8,10 +8,30 @@ on:
     paths: ["server/**", "deploy/**", ".github/workflows/test.yml"]
   pull_request:
     branches: [ main ]
-    paths: ["server/**", "deploy/**", ".github/workflows/test.yml"]
 
 jobs:
+  # Runs on every PR so the required check below always reports; it only does work when
+  # the PR touches what it builds.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            code:
+              - 'server/**'
+              - 'deploy/**'
+              - '.github/workflows/test.yml'
+
   server:
+    needs: changes
+    if: github.event_name != 'pull_request' || needs.changes.outputs.code == 'true'
     name: server tests
     runs-on: ubuntu-latest
     steps:
